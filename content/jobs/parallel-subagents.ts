@@ -1,3 +1,4 @@
+import { fastCloud, frontier, local } from "./models";
 import type { Job } from "./types";
 
 export const parallelSubagents: Job = {
@@ -7,18 +8,21 @@ export const parallelSubagents: Job = {
   recommendations: [
     {
       model: "Frontier",
+      models: frontier,
       bestWhen: "The slices touch the same files, or someone has to decide which result wins.",
       avoidWhen: "Each slice is independent and the merge is a checklist.",
       costVibe: "$$$",
     },
     {
       model: "Faster / cheaper cloud",
+      models: fastCloud,
       bestWhen: "The cuts don't overlap, and a failed slice can be thrown out without touching the others.",
       avoidWhen: "Two agents will edit the same function and you have no owner for the conflict.",
       costVibe: "$",
     },
     {
       model: "Local mid",
+      models: local,
       bestWhen: "The slices are small, private, and you are the merge.",
       avoidWhen: "The fan-out is wide enough that you're just retyping the same prompt five times.",
       costVibe: "~free",
@@ -31,5 +35,5 @@ export const parallelSubagents: Job = {
     "Use long-autonomous-task when the work is sequential. Use this page when the slices can actually run together.",
   ],
   relatedSlugs: ["long-autonomous-task", "tool-loop-debug", "failing-ci"],
-  lastUpdated: "2026-10-03",
+  lastUpdated: "2026-12-23",
 };

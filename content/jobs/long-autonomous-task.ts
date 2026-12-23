@@ -1,3 +1,4 @@
+import { fastCloud, frontier, local } from "./models";
 import type { Job } from "./types";
 
 export const longAutonomousTask: Job = {
@@ -7,18 +8,21 @@ export const longAutonomousTask: Job = {
   recommendations: [
     {
       model: "Frontier",
+      models: frontier,
       bestWhen: "The task is open-ended, the repo is unfamiliar, and a wrong turn wastes the next hour.",
       avoidWhen: "The steps are already written and the only job is to execute them.",
       costVibe: "$$$",
     },
     {
       model: "Faster / cheaper cloud",
+      models: fastCloud,
       bestWhen: "The plan is fixed, the checks are automatic, and you can stop it the moment a check fails.",
       avoidWhen: '"Keep going" is the only instruction. It will.',
       costVibe: "$",
     },
     {
       model: "Local mid",
+      models: local,
       bestWhen: "The work can't leave the machine and the context still fits.",
       avoidWhen: "The run is long enough that context rot matters more than privacy.",
       costVibe: "~free",
@@ -31,5 +35,5 @@ export const longAutonomousTask: Job = {
     "Pair with tool-loop-debug when it starts repeating, and failing-ci when the run goes green for the wrong reason.",
   ],
   relatedSlugs: ["tool-loop-debug", "failing-ci", "codebase-onboarding"],
-  lastUpdated: "2026-10-03",
+  lastUpdated: "2026-12-23",
 };
