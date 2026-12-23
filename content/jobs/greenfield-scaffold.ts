@@ -1,3 +1,4 @@
+import { fastCloud, local, sonnetClass } from "./models";
 import type { Job } from "./types";
 
 export const greenfieldScaffold: Job = {
@@ -7,18 +8,21 @@ export const greenfieldScaffold: Job = {
   recommendations: [
     {
       model: "Faster / cheaper cloud model",
-      bestWhen: "The stack is familiar, the template is proven, and the scaffold is repetitive Haiku- or Flash-class work.",
+      models: fastCloud,
+      bestWhen: "The stack is familiar, the template is proven, and the scaffold is repetitive work for Claude Haiku 5.5 or GPT-6 Luna.",
       avoidWhen: "The project needs novel architecture decisions before the first files are created.",
       costVibe: "$",
     },
     {
       model: "Sonnet-class",
+      models: sonnetClass,
       bestWhen: "The constraints are unusual, the layout spans multiple packages, or architectural taste matters.",
       avoidWhen: "The job is just making a standard Next app or other well-known boilerplate.",
       costVibe: "$$$",
     },
     {
       model: "Local coding model",
+      models: local,
       bestWhen: "The greenfield work must stay offline or private and your template library is already strong.",
       avoidWhen: "The model struggles to follow instructions across a long scaffold or many generated files.",
       costVibe: "~free",
@@ -31,5 +35,5 @@ export const greenfieldScaffold: Job = {
     "Save judgment models for the first hard pull request, not folder creation.",
   ],
   relatedSlugs: ["refactor-pr", "tool-loop-debug"],
-  lastUpdated: "2026-09-20",
+  lastUpdated: "2026-12-23",
 };

@@ -23,7 +23,9 @@ h2 { margin: 0 0 1rem; font-size: 1.4rem; }
 table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
 th, td { min-width: 10rem; padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 thead th { color: var(--muted); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
-tbody th { min-width: 8rem; }
+tbody th { min-width: 11rem; }
+.model-names { margin: 0; padding: 0; list-style: none; }
+.model-class { display: block; margin-top: 0.4rem; color: var(--muted); font-size: 0.85rem; font-weight: 400; }
 .why-list { max-width: 46rem; margin: 0; padding-left: 1.25rem; }
 .why-list li + li, .related-list li + li { margin-top: 0.6rem; }
 .related-list { margin-top: 0; }

@@ -39,7 +39,13 @@ export default async function JobPage({ params }: JobPageProps) {
             <thead><tr><th scope="col">model</th><th scope="col">best when</th><th scope="col">avoid when</th><th scope="col">cost vibe</th></tr></thead>
             <tbody>
               {job.recommendations.map((rec) => (
-                <tr key={rec.model}><th scope="row">{rec.model}</th><td>{rec.bestWhen}</td><td>{rec.avoidWhen}</td><td>{rec.costVibe}</td></tr>
+                <tr key={rec.model}>
+                  <th scope="row">
+                    <ul className="model-names">{rec.models.map((name) => <li key={name}>{name}</li>)}</ul>
+                    <span className="model-class">{rec.model}</span>
+                  </th>
+                  <td>{rec.bestWhen}</td><td>{rec.avoidWhen}</td><td>{rec.costVibe}</td>
+                </tr>
               ))}
             </tbody>
           </table>

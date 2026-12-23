@@ -1,3 +1,4 @@
+import { fastCloud, local, sonnetClass } from "./models";
 import type { Job } from "./types";
 
 export const codebaseOnboarding: Job = {
@@ -7,18 +8,21 @@ export const codebaseOnboarding: Job = {
   recommendations: [
     {
       model: "Sonnet-class",
+      models: sonnetClass,
       bestWhen: "The repo is large, messy, or the real question is “what breaks if i change this.”",
       avoidWhen: "You only need a file tree and a one-paragraph readme.",
       costVibe: "$$$",
     },
     {
       model: "Faster / cheaper cloud",
+      models: fastCloud,
       bestWhen: "First pass: entrypoints, main modules, how to run tests.",
       avoidWhen: "Architecture is implicit and wrong guesses are expensive.",
       costVibe: "$",
     },
     {
       model: "Local mid",
+      models: local,
       bestWhen: "Private code, and you want a disposable map you can throw away.",
       avoidWhen: "You need cross-file judgment, not a summary of the files you opened.",
       costVibe: "~free",
@@ -31,5 +35,5 @@ export const codebaseOnboarding: Job = {
     "Pair with pr-review once you start changing things — the map is not the review.",
   ],
   relatedSlugs: ["refactor-pr", "pr-review", "tool-loop-debug"],
-  lastUpdated: "2026-10-03",
+  lastUpdated: "2026-12-23",
 };

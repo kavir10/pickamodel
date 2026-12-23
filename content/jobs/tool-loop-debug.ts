@@ -1,3 +1,4 @@
+import { fastCloud, local, sonnetClass } from "./models";
 import type { Job } from "./types";
 
 export const toolLoopDebug: Job = {
@@ -7,18 +8,21 @@ export const toolLoopDebug: Job = {
   recommendations: [
     {
       model: "Sonnet-class",
+      models: sonnetClass,
       bestWhen: "The debug session has many steps and the agent needs the judgment to stop, reassess, and replan.",
       avoidWhen: "You are running a pure speed race with a known fix and clear verification.",
       costVibe: "$$$",
     },
     {
       model: "Faster / cheaper cloud model",
+      models: fastCloud,
       bestWhen: "You understand the failure already and can keep each tool loop tight, explicit, and easy to verify.",
       avoidWhen: "The failure is novel, the errors are ambiguous, or the next useful tool call is unclear.",
       costVibe: "$",
     },
     {
       model: "Local coding model",
+      models: local,
       bestWhen: "Traces must stay offline or private and your harness gives the model firm boundaries.",
       avoidWhen: "The model has weak tool-use discipline or the harness does not enforce stop conditions.",
       costVibe: "~free",
@@ -31,5 +35,5 @@ export const toolLoopDebug: Job = {
     "Local models win only when your harness already enforces clear stop conditions.",
   ],
   relatedSlugs: ["refactor-pr"],
-  lastUpdated: "2026-09-20",
+  lastUpdated: "2026-12-23",
 };

@@ -1,3 +1,4 @@
+import { fastCloud, local, sonnetClass } from "./models";
 import type { Job } from "./types";
 
 export const dependencyUpgrade: Job = {
@@ -7,18 +8,21 @@ export const dependencyUpgrade: Job = {
   recommendations: [
     {
       model: "Sonnet-class",
+      models: sonnetClass,
       bestWhen: "The upgrade crosses a major, touches types/auth/build, or the breakage is spread across files.",
       avoidWhen: "It’s a patch bump with a green lockfile and no api change.",
       costVibe: "$$$",
     },
     {
       model: "Faster / cheaper cloud",
+      models: fastCloud,
       bestWhen: "Mechanical bumps: rename an import, fix a type that moved, update a config key.",
       avoidWhen: "The failure is “tests pass, behavior changed” and you need to notice.",
       costVibe: "$",
     },
     {
       model: "Local mid",
+      models: local,
       bestWhen: "Private repo, and the upgrade is mostly search-and-replace you can review.",
       avoidWhen: "You need it to read a long migration guide and apply only the parts that match this repo.",
       costVibe: "~free",
@@ -31,5 +35,5 @@ export const dependencyUpgrade: Job = {
     "Pair with test-generation if the old suite never covered the api you just changed.",
   ],
   relatedSlugs: ["test-generation", "refactor-pr", "codebase-onboarding"],
-  lastUpdated: "2026-10-03",
+  lastUpdated: "2026-12-23",
 };
